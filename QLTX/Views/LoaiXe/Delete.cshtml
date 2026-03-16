@@ -1,0 +1,43 @@
+﻿@model QLTX.Models.LoaiXe
+@{
+    ViewData["Title"] = "Xóa loại xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3 text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa loại xe
+                </h4>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Bạn có chắc chắn muốn xóa loại xe này không? Hành động này không thể hoàn tác.
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-3">Mã loại</dt>
+                    <dd class="col-sm-9">@Model.MaLoaiXe</dd>
+
+                    <dt class="col-sm-3">Tên loại</dt>
+                    <dd class="col-sm-9">@Model.TenLoai</dd>
+
+                    <dt class="col-sm-3">Mô tả</dt>
+                    <dd class="col-sm-9">@(Model.MoTa ?? "—")</dd>
+                </dl>
+
+                <form asp-action="DeleteConfirmed" method="post">
+                    <input type="hidden" asp-for="MaLoaiXe" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Xóa
+                    </button>
+                    <a class="btn btn-secondary" href="/LoaiXe/Index">
+                        <i class="fas fa-times me-2"></i>Hủy
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

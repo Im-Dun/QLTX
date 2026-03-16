@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+    Layout = "~/Views/Shared/_ClientLayout.cshtml";
+}
+
+<div class="client-hero mb-4">
+    <div class="client-hero-inner">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="client-hero-title display-6 mb-2">Thuê xe nhanh, rõ ràng, minh bạch</h1>
+                <p class="client-hero-lead mb-4">
+                    Chọn ngày thuê/ngày trả, lọc theo loại xe và đặt xe chỉ trong vài bước.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-light fw-semibold" href="/Home/TraDiem">
+                         <i class="fas fa-magnifying-glass me-2"></i>Tìm xe trống
+                    </a>
+                    <a class="btn btn-outline-light fw-semibold" href="/Home/LichHoc">
+                        <i class="fas fa-car me-2"></i>Xem danh sách xe
+                    </a>
+                    <a class="btn btn-outline-light fw-semibold" href="/Home/TinTuc">
+                        <i class="fas fa-file-contract me-2"></i>Hợp đồng
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="p-3 bg-white bg-opacity-10 rounded-4 border border-white border-opacity-25">
+                    <div class="small text-white-50 mb-2">Gợi ý nhanh</div>
+                    <ul class="mb-0">
+                        <li>Ngày trả phải sau ngày thuê</li>
+                        <li>Ưu tiên xe “Sẵn sàng”</li>
+                        <li>Đặt sớm để giữ xe</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="section-title mb-3">Tại sao nên thuê xe ở đây?</h4>
+
+<div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3"><i class="fas fa-calendar-check"></i></div>
+                <h6 class="mb-2">Chọn thời gian</h6>
+                <div class="text-muted small">Chọn ngày thuê/ngày trả hợp lệ, hệ thống tự kiểm tra.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3"><i class="fas fa-filter"></i></div>
+                <h6 class="mb-2">Lọc theo loại xe</h6>
+                <div class="text-muted small">SUV, Sedan, MPV… dễ tìm đúng nhu cầu.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card feature-card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon mb-3"><i class="fas fa-file-contract"></i></div>
+                <h6 class="mb-2">Đặt thuê nhanh</h6>
+                <div class="text-muted small">Tự tính số ngày và tổng tiền theo giá thuê/ngày.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="mb-3">Bắt đầu</h5>
+                <ol class="mb-0">
+                    <li>Vào mục <strong>Tìm xe</strong> để chọn ngày thuê/ngày trả.</li>
+                    <li>Chọn xe phù hợp và tiến hành <strong>Đặt thuê</strong>.</li>
+                    <li>Vào <strong>Hợp đồng</strong> để theo dõi trạng thái và lịch sử thuê.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>

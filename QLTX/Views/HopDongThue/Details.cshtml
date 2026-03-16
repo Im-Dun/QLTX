@@ -1,0 +1,141 @@
+﻿@model QLTX.Models.HopDongThue
+@{
+    ViewData["Title"] = "Chi tiết hợp đồng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var khachHang = ViewBag.KhachHang as QLTX.Models.NguoiDung;
+    var xe = ViewBag.Xe as QLTX.Models.Xe;
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">Chi tiết hợp đồng #@Model.MaHopDong</h4>
+                    @switch (Model.TrangThai)
+                    {
+                        case QLTX.Models.TrangThaiHopDong.DaDat:
+                            <span class="badge bg-info fs-6">Đã đặt</span>
+                            break;
+                        case QLTX.Models.TrangThaiHopDong.DangThue:
+                            <span class="badge bg-warning fs-6">Đang thuê</span>
+                            break;
+                        case QLTX.Models.TrangThaiHopDong.DaTra:
+                            <span class="badge bg-success fs-6">Đã trả</span>
+                            break;
+                        case QLTX.Models.TrangThaiHopDong.DaHuy:
+                            <span class="badge bg-danger fs-6">Đã hủy</span>
+                            break;
+                    }
+                </div>
+
+                <hr />
+
+                <h5 class="text-danger mb-3"><i class="fas fa-user me-2"></i>Thông tin khách hàng</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">Mã khách hàng</dt>
+                    <dd class="col-sm-8">@Model.MaKhachHang</dd>
+
+                    <dt class="col-sm-4">Họ tên</dt>
+                    <dd class="col-sm-8"><strong>@(khachHang?.HoTen ?? "—")</strong></dd>
+
+                    <dt class="col-sm-4">Số điện thoại</dt>
+                    <dd class="col-sm-8">@(khachHang?.SDT ?? "—")</dd>
+
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@(khachHang?.Email ?? "—")</dd>
+
+                    <dt class="col-sm-4">CCCD</dt>
+                    <dd class="col-sm-8">@(khachHang?.CCCD ?? "—")</dd>
+
+                    <dt class="col-sm-4">Giấy phép lái xe</dt>
+                    <dd class="col-sm-8">@(khachHang?.GiayPhepLaiXe ?? "—")</dd>
+                </dl>
+
+                <hr />
+
+                <h5 class="text-danger mb-3"><i class="fas fa-car me-2"></i>Thông tin xe</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">Mã xe</dt>
+                    <dd class="col-sm-8">@Model.MaXe</dd>
+
+                    <dt class="col-sm-4">Biển số xe</dt>
+                    <dd class="col-sm-8"><span class="badge bg-dark">@(xe?.BienSoXe ?? "—")</span></dd>
+
+                    <dt class="col-sm-4">Tên xe</dt>
+                    <dd class="col-sm-8"><strong>@(xe?.TenXe ?? "—")</strong></dd>
+
+                    <dt class="col-sm-4">Hãng</dt>
+                    <dd class="col-sm-8">@(xe?.Hang ?? "—")</dd>
+
+                    <dt class="col-sm-4">Màu sắc</dt>
+                    <dd class="col-sm-8">@(xe?.MauSac ?? "—")</dd>
+
+                    <dt class="col-sm-4">Số chỗ</dt>
+                    <dd class="col-sm-8">@(xe?.SoCho ?? 0) chỗ</dd>
+
+                    <dt class="col-sm-4">Giá thuê/ngày</dt>
+                    <dd class="col-sm-8 text-danger fw-bold">@((xe?.GiaThueNgay ?? 0).ToString("#,##0")) VNĐ</dd>
+                </dl>
+
+                <hr />
+
+                <h5 class="text-danger mb-3"><i class="fas fa-file-contract me-2"></i>Thông tin hợp đồng</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">Ngày thuê</dt>
+                    <dd class="col-sm-8">@Model.NgayThue.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Ngày trả</dt>
+                    <dd class="col-sm-8">@Model.NgayTra.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Số ngày thuê</dt>
+                    <dd class="col-sm-8"><strong>@Model.SoNgay ngày</strong></dd>
+
+                    <dt class="col-sm-4">Tổng tiền</dt>
+                    <dd class="col-sm-8">
+                        <span class="h5 text-danger mb-0">@Model.TongTien.ToString("#,##0") VNĐ</span>
+                    </dd>
+
+                    <dt class="col-sm-4">Trạng thái</dt>
+                    <dd class="col-sm-8">
+                        @switch (Model.TrangThai)
+                        {
+                            case QLTX.Models.TrangThaiHopDong.DaDat:
+                                <span class="badge bg-info">Đã đặt</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DangThue:
+                                <span class="badge bg-warning">Đang thuê</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DaTra:
+                                <span class="badge bg-success">Đã trả</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DaHuy:
+                                <span class="badge bg-danger">Đã hủy</span>
+                                break;
+                        }
+                    </dd>
+                </dl>
+
+                <hr />
+
+                <div class="d-flex gap-2">
+                    @if (Model.TrangThai == QLTX.Models.TrangThaiHopDong.DangThue)
+                    {
+                        <form asp-action="TraXe" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@Model.MaHopDong" />
+                            <button type="submit" class="btn btn-success" onclick="return confirm('Xác nhận trả xe?')">
+                                <i class="fas fa-check-circle me-2"></i>Xác nhận trả xe
+                            </button>
+                        </form>
+                    }
+                    <a class="btn btn-primary" href="/HopDongThue/Edit/@Model.MaHopDong">
+                        <i class="fas fa-edit me-2"></i>Sửa
+                    </a>
+                    <a class="btn btn-secondary" href="/HopDongThue/Index">
+                        <i class="fas fa-arrow-left me-2"></i>Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

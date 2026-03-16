@@ -1,0 +1,33 @@
+﻿@model QLTX.Models.Xe
+@{
+    ViewData["Title"] = "Xóa xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <h4 class="text-danger mb-2">Xóa xe</h4>
+        <p class="mb-4">Bạn có chắc chắn muốn xóa xe này không?</p>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Biển số</dt>
+            <dd class="col-sm-9">@Model.BienSoXe</dd>
+
+            <dt class="col-sm-3">Tên xe</dt>
+            <dd class="col-sm-9">@Model.TenXe</dd>
+
+            <dt class="col-sm-3">Hãng</dt>
+            <dd class="col-sm-9">@Model.Hang</dd>
+
+            <dt class="col-sm-3">Giá/ngày</dt>
+            <dd class="col-sm-9">@string.Format("{0:N0}", Model.GiaThueNgay)</dd>
+        </dl>
+    </div>
+    <div class="card-footer d-flex justify-content-end gap-2">
+        <a class="btn btn-outline-secondary" href="/Xe/Index">Hủy</a>
+        <form method="post">
+            <input type="hidden" asp-for="MaXe" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+        </form>
+    </div>
+</div>

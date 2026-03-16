@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+    var xeNoiBat = ViewBag.XeNoiBat as List<QLTX.Models.Xe> ?? new List<QLTX.Models.Xe>();
+}
+
+<section class="hero-section mb-4">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Thuê xe nhanh – nhận xe dễ</h1>
+            <p class="hero-subtitle">Đặt xe trực tuyến dễ dàng, giá cả phải chăng, đa dạng loại xe</p>
+
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a class="btn btn-light btn-lg" href="/Home/TimXe">
+                    <i class="fas fa-search me-2"></i>Tìm xe ngay
+                </a>
+                <a class="btn btn-outline-light btn-lg" href="/Xe/ClientIndex">
+                    <i class="fas fa-car me-2"></i>Xem danh sách xe
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="search">
+    <div class="search-panel">
+        <h3 class="mb-4 text-center fw-bold">Tìm kiếm xe phù hợp</h3>
+
+        <form asp-action="TimXe" method="get">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Ngày thuê</label>
+                    <input type="date" name="ngayThue" class="form-control" 
+                           value="@DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Ngày trả</label>
+                    <input type="date" name="ngayTra" class="form-control" 
+                           value="@DateOnly.FromDateTime(DateTime.Now.AddDays(1)).ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Loại xe</label>
+                    <select name="maLoaiXe" class="form-select" asp-items="ViewBag.LoaiXes">
+                        <option value="">Tất cả</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-danger px-5">
+                    <i class="fas fa-search me-2"></i>Tìm kiếm
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="container my-5 py-4" id="cars">
+    <h2 class="section-title">Xe nổi bật</h2>
+
+    <div class="row g-4">
+        @if (xeNoiBat.Any())
+        {
+            @foreach (var xe in xeNoiBat)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="car-card-img d-flex align-items-center justify-content-center">
+                            @if (!string.IsNullOrWhiteSpace(xe.HinhAnh))
+                            {
+                                <img src="@xe.HinhAnh" alt="@xe.TenXe" style="width:100%;height:100%;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <i class="fas fa-car-side" style="font-size: 3.5rem; color: #999;"></i>
+                            }
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@xe.TenXe</h5>
+                            <p class="price-tag mb-3">@xe.GiaThueNgay.ToString("#,##0")đ <small class="text-muted">/ngày</small></p>
+                            <div class="d-flex gap-3 mb-3 text-muted">
+                                <span><i class="fas fa-user-friends me-1"></i>@xe.SoCho chỗ</span>
+                                <span><i class="fas fa-palette me-1"></i>@xe.MauSac</span>
+                            </div>
+                            <a class="btn btn-danger w-100" href="/Home/TimXe">Đặt xe ngay</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle me-2"></i>Chưa có xe nào trong hệ thống
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a class="btn btn-outline-danger btn-lg" href="/Xe/ClientIndex">
+            <i class="fas fa-car me-2"></i>Xem tất cả xe
+        </a>
+    </div>
+</section>
+
+<section class="container my-5 py-4 bg-light rounded">
+    <div class="row">
+        <div class="col-md-3 text-center mb-3">
+            <i class="fas fa-shield-alt fa-3x text-danger mb-3"></i>
+            <h5>Bảo hiểm toàn diện</h5>
+            <p class="text-muted">An tâm mỗi chuyến đi</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <i class="fas fa-headset fa-3x text-danger mb-3"></i>
+            <h5>Hỗ trợ 24/7</h5>
+            <p class="text-muted">Luôn sẵn sàng hỗ trợ</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <i class="fas fa-tags fa-3x text-danger mb-3"></i>
+            <h5>Giá tốt nhất</h5>
+            <p class="text-muted">Cam kết giá rẻ nhất</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <i class="fas fa-car fa-3x text-danger mb-3"></i>
+            <h5>Xe đa dạng</h5>
+            <p class="text-muted">Nhiều loại xe lựa chọn</p>
+        </div>
+    </div>
+</section>

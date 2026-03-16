@@ -1,0 +1,101 @@
+﻿@model IEnumerable<QLTX.Models.HopDongThue>
+@{
+    ViewData["Title"] = "Quản lý hợp đồng thuê";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="mb-1">Quản lý hợp đồng thuê</h4>
+                        <div class="text-muted">Danh sách hợp đồng thuê xe</div>
+                    </div>
+                    <a class="btn btn-danger" href="/HopDongThue/Create">
+                        <i class="fas fa-plus me-2"></i>Thêm hợp đồng
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã HĐ</th>
+                                <th>Mã KH</th>
+                                <th>Mã Xe</th>
+                                <th>Ngày thuê</th>
+                                <th>Ngày trả</th>
+                                <th>Số ngày</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th style="width: 250px;" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.MaHopDong</td>
+                                        <td>@item.MaKhachHang</td>
+                                        <td>@item.MaXe</td>
+                                        <td>@item.NgayThue.ToString("dd/MM/yyyy")</td>
+                                        <td>@item.NgayTra.ToString("dd/MM/yyyy")</td>
+                                        <td>@item.SoNgay</td>
+                                        <td>@item.TongTien.ToString("#,##0") VNĐ</td>
+                                        <td>
+                                            @switch (item.TrangThai)
+                                            {
+                                                case QLTX.Models.TrangThaiHopDong.DaDat:
+                                                    <span class="badge bg-info">Đã đặt</span>
+                                                    break;
+                                                case QLTX.Models.TrangThaiHopDong.DangThue:
+                                                    <span class="badge bg-warning">Đang thuê</span>
+                                                    break;
+                                                case QLTX.Models.TrangThaiHopDong.DaTra:
+                                                    <span class="badge bg-success">Đã trả</span>
+                                                    break;
+                                                case QLTX.Models.TrangThaiHopDong.DaHuy:
+                                                    <span class="badge bg-danger">Đã hủy</span>
+                                                    break;
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item.TrangThai == QLTX.Models.TrangThaiHopDong.DangThue)
+                                            {
+                                                <form asp-action="TraXe" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@item.MaHopDong" />
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Trả xe" onclick="return confirm('Xác nhận trả xe?')">
+                                                        <i class="fas fa-check-circle"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                            <a class="btn btn-sm btn-outline-info" href="/HopDongThue/Details/@item.MaHopDong" title="Chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a class="btn btn-sm btn-outline-primary" href="/HopDongThue/Edit/@item.MaHopDong" title="Sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a class="btn btn-sm btn-outline-danger" href="/HopDongThue/Delete/@item.MaHopDong" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="9" class="text-center text-muted">Chưa có hợp đồng nào</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

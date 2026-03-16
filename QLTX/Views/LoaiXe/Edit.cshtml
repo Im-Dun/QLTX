@@ -1,0 +1,44 @@
+﻿@model QLTX.Models.LoaiXe
+@{
+    ViewData["Title"] = "Sửa loại xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">Sửa loại xe</h4>
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="MaLoaiXe" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="TenLoai" class="form-label">Tên loại xe <span class="text-danger">*</span></label>
+                        <input asp-for="TenLoai" class="form-control" />
+                        <span asp-validation-for="TenLoai" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MoTa" class="form-label">Mô tả</label>
+                        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="MoTa" class="text-danger"></span>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-save me-2"></i>Cập nhật
+                        </button>
+                        <a class="btn btn-secondary" href="/LoaiXe/Index">
+                            <i class="fas fa-times me-2"></i>Hủy
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

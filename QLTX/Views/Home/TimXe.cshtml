@@ -1,0 +1,124 @@
+﻿@using Azure.Core
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Tìm xe trống";
+    var danhSachXe = ViewBag.DanhSachXe as List<QLTX.Models.Xe> ?? new List<QLTX.Models.Xe>();
+    var ngayThue = (DateOnly)ViewBag.NgayThue;
+    var ngayTra = (DateOnly)ViewBag.NgayTra;
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="filter-section">
+            <h4 class="mb-3">
+                <i class="fas fa-search text-primary me-2"></i>Tìm xe trống
+            </h4>
+            <p class="text-muted mb-4">Chọn ngày thuê và ngày trả để tìm xe phù hợp</p>
+
+            <form asp-action="TimXe" method="get">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Ngày thuê</label>
+                        <input type="date" name="ngayThue" class="form-control" 
+                               value="@ngayThue.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Ngày trả</label>
+                        <input type="date" name="ngayTra" class="form-control" 
+                               value="@ngayTra.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Loại xe</label>
+                        <select name="maLoaiXe" class="form-select" asp-items="ViewBag.LoaiXes">
+                            <option value="">Tất cả loại xe</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-5">
+                        <i class="fas fa-search me-2"></i>Tìm kiếm
+                    </button>
+                    <a class="btn btn-outline-secondary" href="@Url.Action("TimXe")">
+                        <i class="fas fa-redo me-2"></i>Làm mới
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (Context.Request.Query.ContainsKey("ngayThue"))
+    {
+        @if (danhSachXe.Any())
+        {
+            <div class="col-12">
+                <div class="info-box success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Tìm thấy <strong>@danhSachXe.Count</strong> xe trống từ <strong>@ngayThue.ToString("dd/MM/yyyy")</strong> đến <strong>@ngayTra.ToString("dd/MM/yyyy")</strong>
+                </div>
+            </div>
+
+            @foreach (var xe in danhSachXe)
+            {
+                var soNgay = ngayTra.DayNumber - ngayThue.DayNumber;
+                var tongTien = soNgay * xe.GiaThueNgay;
+
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="card animate-on-scroll">
+                        <div class="car-card-img">
+                            @if (!string.IsNullOrWhiteSpace(xe.HinhAnh))
+                            {
+                                <img src="@xe.HinhAnh" alt="@xe.TenXe" style="width:100%;height:100%;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <i class="fas fa-car-side" style="font-size: 3.5rem; color: #999;"></i>
+                            }
+                            <div class="position-absolute top-0 end-0 m-3">
+                                <span class="badge bg-success">Trống</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">@xe.TenXe</h5>
+                            <p class="text-muted mb-2">
+                                <span class="badge bg-dark">@xe.BienSoXe</span>
+                            </p>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-car me-1 text-primary"></i>@xe.Hang
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-palette me-1 text-primary"></i>@xe.MauSac
+                                </small>
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-users me-1 text-primary"></i>@xe.SoCho chỗ
+                                </small>
+                            </div>
+                            <div class="price-display mb-3">
+                                <div class="label">Giá thuê/ngày</div>
+                                <div class="amount">@xe.GiaThueNgay.ToString("#,##0")đ</div>
+                                <small class="text-muted">@soNgay ngày = @tongTien.ToString("#,##0")đ</small>
+                            </div>
+                            <a class="btn btn-primary w-100" 
+                               href="@Url.Action("DatThueXe", new { maXe = xe.MaXe, ngayThue, ngayTra })">
+                                <i class="fas fa-calendar-check me-2"></i>Đặt xe
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="fas fa-car-side"></i>
+                    <h4>Không tìm thấy xe trống</h4>
+                    <p>Không có xe nào trống trong khoảng thời gian này. Vui lòng chọn ngày khác.</p>
+                    <a class="btn btn-primary" href="@Url.Action("TimXe")">
+                        <i class="fas fa-search me-2"></i>Tìm lại
+                    </a>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,132 @@
+﻿@model IEnumerable<QLTX.Models.HopDongThue>
+@{
+    ViewData["Title"] = "Lịch sử thuê xe";
+    var danhSachXe = ViewBag.DanhSachXe as List<QLTX.Models.Xe> ?? new List<QLTX.Models.Xe>();
+}
+
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="mb-2">
+                    <i class="fas fa-history text-primary me-2"></i>Lịch sử thuê xe
+                </h4>
+                <p class="text-muted mb-0">Xem và quản lý các chuyến thuê xe của bạn</p>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var hd in Model)
+        {
+            var xe = danhSachXe.FirstOrDefault(x => x.MaXe == hd.MaXe);
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            var coTheHuy = hd.TrangThai == QLTX.Models.TrangThaiHopDong.DaDat && 
+                           (hd.NgayThue.DayNumber - today.DayNumber) >= 1;
+
+            <div class="col-12 mb-3">
+                <div class="result-card animate-on-scroll">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <div class="car-card-img" style="height: 180px; border-radius: var(--radius-lg);">
+                                @if (!string.IsNullOrWhiteSpace(xe?.HinhAnh))
+                                {
+                                    <img src="@xe.HinhAnh" alt="@xe.TenXe" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);" />
+                                }
+                                else
+                                {
+                                    <i class="fas fa-car-side" style="font-size: 3rem; color: #999;"></i>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="fw-bold mb-0">@(xe?.TenXe ?? "Không xác định")</h5>
+                                @switch (hd.TrangThai)
+                                {
+                                    case QLTX.Models.TrangThaiHopDong.DaDat:
+                                        <span class="status-badge pending">
+                                            <i class="fas fa-clock"></i> Đã đặt
+                                        </span>
+                                        break;
+                                    case QLTX.Models.TrangThaiHopDong.DangThue:
+                                        <span class="status-badge active">
+                                            <i class="fas fa-car"></i> Đang thuê
+                                        </span>
+                                        break;
+                                    case QLTX.Models.TrangThaiHopDong.DaTra:
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check-circle"></i> Đã trả
+                                        </span>
+                                        break;
+                                    case QLTX.Models.TrangThaiHopDong.DaHuy:
+                                        <span class="status-badge cancelled">
+                                            <i class="fas fa-times-circle"></i> Đã hủy
+                                        </span>
+                                        break;
+                                }
+                            </div>
+                            <p class="mb-2"><span class="badge bg-dark">@(xe?.BienSoXe ?? "N/A")</span></p>
+                            <div class="row g-2 small">
+                                <div class="col-sm-6">
+                                    <i class="fas fa-calendar text-primary me-1"></i>
+                                    <strong>Ngày thuê:</strong> @hd.NgayThue.ToString("dd/MM/yyyy")
+                                </div>
+                                <div class="col-sm-6">
+                                    <i class="fas fa-calendar-check text-primary me-1"></i>
+                                    <strong>Ngày trả:</strong> @hd.NgayTra.ToString("dd/MM/yyyy")
+                                </div>
+                                <div class="col-sm-6">
+                                    <i class="fas fa-clock text-primary me-1"></i>
+                                    <strong>Số ngày:</strong> @hd.SoNgay ngày
+                                </div>
+                                <div class="col-sm-6">
+                                    <i class="fas fa-money-bill text-primary me-1"></i>
+                                    <strong>Tổng tiền:</strong> <span class="text-primary fw-bold">@hd.TongTien.ToString("#,##0") VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-md-end mt-3 mt-md-0">
+                            <div class="price-display mb-3">
+                                <div class="label">Tổng tiền</div>
+                                <div class="amount" style="font-size: 1.75rem;">@hd.TongTien.ToString("#,##0")đ</div>
+                            </div>
+                            @if (coTheHuy)
+                            {
+                                <form asp-action="HuyDatThue" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn hủy đặt thuê xe này?')">
+                                    <input type="hidden" name="id" value="@hd.MaHopDong" />
+                                    <button type="submit" class="btn btn-outline-danger w-100">
+                                        <i class="fas fa-times me-1"></i>Hủy đặt thuê
+                                    </button>
+                                </form>
+                            }
+                            else if (hd.TrangThai == QLTX.Models.TrangThaiHopDong.DaDat)
+                            {
+                                <button class="btn btn-secondary w-100" disabled>
+                                    <i class="fas fa-ban me-1"></i>Không thể hủy
+                                </button>
+                                <small class="text-muted d-block mt-1">
+                                    (Chỉ hủy trước ≥1 ngày)
+                                </small>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h4>Chưa có lịch sử thuê xe</h4>
+                <p>Bắt đầu thuê xe ngay hôm nay!</p>
+                <a class="btn btn-primary btn-lg" href="@Url.Action("TimXe")">
+                    <i class="fas fa-search me-2"></i>Tìm xe ngay
+                </a>
+            </div>
+        </div>
+    }
+</div>

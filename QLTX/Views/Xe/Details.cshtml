@@ -1,0 +1,247 @@
+﻿@model QLTX.Models.Xe
+@{
+    ViewData["Title"] = Model.TenXe;
+    var xeLienQuan = ViewBag.XeLienQuan as List<QLTX.Models.Xe> ?? new List<QLTX.Models.Xe>();
+}
+
+<div class="row">
+    <!-- Breadcrumb -->
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/Home/Index">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="/Xe/ClientIndex">Danh sách xe</a></li>
+                <li class="breadcrumb-item active">@Model.TenXe</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-lg-8">
+        <!-- Image Gallery -->
+        <div class="card mb-4">
+            <div class="card-body p-0">
+                <div class="car-detail-image">
+                    @if (!string.IsNullOrWhiteSpace(Model.HinhAnh))
+                    {
+                        <img src="@Model.HinhAnh" alt="@Model.TenXe" class="w-100" style="height: 500px; object-fit: cover; border-radius: var(--radius-xl);" />
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center bg-light" style="height: 500px; border-radius: var(--radius-xl);">
+                            <i class="fas fa-car-side" style="font-size: 6rem; color: #ccc;"></i>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Details -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h2 class="mb-2">@Model.TenXe</h2>
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="badge bg-dark fs-6">@Model.BienSoXe</span>
+                            @switch (Model.TrangThai)
+                            {
+                                case QLTX.Models.TrangThaiXe.SanSang:
+                                    <span class="badge bg-success">Sẵn sàng</span>
+                                    break;
+                                case QLTX.Models.TrangThaiXe.DangChoThue:
+                                    <span class="badge bg-warning">Đang cho thuê</span>
+                                    break;
+                                case QLTX.Models.TrangThaiXe.BaoTri:
+                                    <span class="badge bg-secondary">Bảo trì</span>
+                                    break;
+                            }
+                        </div>
+                    </div>
+                    <div class="price-display">
+                        <div class="label">Giá thuê/ngày</div>
+                        <div class="amount">@Model.GiaThueNgay.ToString("#,##0")đ</div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <h5 class="mb-3">Thông số kỹ thuật</h5>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="fas fa-car text-primary me-2"></i>
+                            <strong>Hãng xe:</strong><br />
+                            <span class="text-muted">@Model.Hang</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="fas fa-palette text-primary me-2"></i>
+                            <strong>Màu sắc:</strong><br />
+                            <span class="text-muted">@Model.MauSac</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="fas fa-users text-primary me-2"></i>
+                            <strong>Số chỗ ngồi:</strong><br />
+                            <span class="text-muted">@Model.SoCho chỗ</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            <i class="fas fa-calendar text-primary me-2"></i>
+                            <strong>Năm sản xuất:</strong><br />
+                            <span class="text-muted">@Model.NamSanXuat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <h5 class="mb-3">Tính năng nổi bật</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Điều hòa tự động</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Camera lùi</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Cảm biến lùi</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Bluetooth</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>USB/AUX</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            <span>Túi khí an toàn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Cars -->
+        @if (xeLienQuan.Any())
+        {
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="mb-4">Xe tương tự</h5>
+                    <div class="row g-3">
+                        @foreach (var xe in xeLienQuan)
+                        {
+                            <div class="col-md-4">
+                                <div class="card h-100">
+                                    <div class="car-card-img" style="height: 150px;">
+                                        @if (!string.IsNullOrWhiteSpace(xe.HinhAnh))
+                                        {
+                                            <img src="@xe.HinhAnh" alt="@xe.TenXe" style="width:100%;height:100%;object-fit:cover;" />
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-car-side" style="font-size: 2rem; color: #999;"></i>
+                                        }
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <h6 class="card-title mb-2">@xe.TenXe</h6>
+                                        <p class="text-primary fw-bold mb-2">@xe.GiaThueNgay.ToString("#,##0")đ/ngày</p>
+                                        <a class="btn btn-sm btn-outline-primary w-100" href="/Xe/Details/@xe.MaXe">
+                                            Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <!-- Booking Card -->
+        <div class="card mb-4 sticky-top" style="top: 100px;">
+            <div class="card-body">
+                <h5 class="card-title mb-4">Đặt xe ngay</h5>
+                
+                <div class="price-display mb-4">
+                    <div class="label">Giá thuê/ngày</div>
+                    <div class="amount">@Model.GiaThueNgay.ToString("#,##0")đ</div>
+                </div>
+
+                @if (Model.TrangThai == QLTX.Models.TrangThaiXe.SanSang)
+                {
+                    <a class="btn btn-primary btn-lg w-100 mb-3" href="/Home/TimXe">
+                        <i class="fas fa-calendar-check me-2"></i>Chọn ngày thuê
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary btn-lg w-100 mb-3" disabled>
+                        <i class="fas fa-ban me-2"></i>Xe không khả dụng
+                    </button>
+                }
+
+                <a class="btn btn-outline-secondary w-100" href="/Xe/ClientIndex">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                </a>
+            </div>
+        </div>
+
+        <!-- Features Card -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h6 class="card-title mb-3">
+                    <i class="fas fa-shield-alt text-success me-2"></i>Cam kết
+                </h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Bảo hiểm toàn diện</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Hỗ trợ 24/7</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Xe được bảo dưỡng định kỳ</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Vệ sinh xe sạch sẽ</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Đổi xe miễn phí nếu có sự cố</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title mb-3">
+                    <i class="fas fa-headset text-primary me-2"></i>Cần hỗ trợ?
+                </h6>
+                <p class="small text-muted mb-3">Liên hệ với chúng tôi để được tư vấn</p>
+                <div class="d-grid gap-2">
+                    <a href="tel:1900123" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-phone me-2"></i>1900 1234
+                    </a>
+                    <a href="/Home/LienHe" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-envelope me-2"></i>Gửi tin nhắn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

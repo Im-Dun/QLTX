@@ -1,0 +1,79 @@
+﻿@model QLTX.Models.HopDongThue
+@{
+    ViewData["Title"] = "Xóa hợp đồng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var khachHang = ViewBag.KhachHang as QLTX.Models.NguoiDung;
+    var xe = ViewBag.Xe as QLTX.Models.Xe;
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3 text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa hợp đồng
+                </h4>
+                
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Bạn có chắc chắn muốn xóa hợp đồng này không? Hành động này không thể hoàn tác.
+                </div>
+
+                <h5 class="text-danger mb-3">Thông tin hợp đồng</h5>
+                <dl class="row">
+                    <dt class="col-sm-4">Mã hợp đồng</dt>
+                    <dd class="col-sm-8">@Model.MaHopDong</dd>
+
+                    <dt class="col-sm-4">Khách hàng</dt>
+                    <dd class="col-sm-8"><strong>@(khachHang?.HoTen ?? "—")</strong></dd>
+
+                    <dt class="col-sm-4">Xe</dt>
+                    <dd class="col-sm-8">
+                        <strong>@(xe?.TenXe ?? "—")</strong> - @(xe?.BienSoXe ?? "—")
+                    </dd>
+
+                    <dt class="col-sm-4">Ngày thuê</dt>
+                    <dd class="col-sm-8">@Model.NgayThue.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Ngày trả</dt>
+                    <dd class="col-sm-8">@Model.NgayTra.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-4">Số ngày</dt>
+                    <dd class="col-sm-8">@Model.SoNgay ngày</dd>
+
+                    <dt class="col-sm-4">Tổng tiền</dt>
+                    <dd class="col-sm-8 text-danger fw-bold">@Model.TongTien.ToString("#,##0") VNĐ</dd>
+
+                    <dt class="col-sm-4">Trạng thái</dt>
+                    <dd class="col-sm-8">
+                        @switch (Model.TrangThai)
+                        {
+                            case QLTX.Models.TrangThaiHopDong.DaDat:
+                                <span class="badge bg-info">Đã đặt</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DangThue:
+                                <span class="badge bg-warning">Đang thuê</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DaTra:
+                                <span class="badge bg-success">Đã trả</span>
+                                break;
+                            case QLTX.Models.TrangThaiHopDong.DaHuy:
+                                <span class="badge bg-danger">Đã hủy</span>
+                                break;
+                        }
+                    </dd>
+                </dl>
+
+                <form asp-action="DeleteConfirmed" method="post">
+                    <input type="hidden" name="id" value="@Model.MaHopDong" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-2"></i>Xóa
+                    </button>
+                    <a class="btn btn-secondary" href="/HopDongThue/Index">
+                        <i class="fas fa-times me-2"></i>Hủy
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

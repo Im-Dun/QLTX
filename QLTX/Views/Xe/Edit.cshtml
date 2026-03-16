@@ -1,0 +1,74 @@
+﻿@model QLTX.Models.Xe
+@{
+    ViewData["Title"] = "Sửa xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h4 class="mb-3">Sửa xe</h4>
+
+<form method="post" class="card shadow-sm">
+    <div class="card-body">
+        <input type="hidden" asp-for="MaXe" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Biển số xe</label>
+                <input asp-for="BienSoXe" class="form-control" />
+                <span asp-validation-for="BienSoXe" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Tên xe</label>
+                <input asp-for="TenXe" class="form-control" />
+                <span asp-validation-for="TenXe" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Hãng</label>
+                <input asp-for="Hang" class="form-control" />
+                <span asp-validation-for="Hang" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Mã loại xe</label>
+                <input asp-for="MaLoaiXe" class="form-control" />
+                <span asp-validation-for="MaLoaiXe" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Năm sản xuất</label>
+                <input asp-for="NamSanXuat" class="form-control" />
+                <span asp-validation-for="NamSanXuat" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Màu sắc</label>
+                <input asp-for="MauSac" class="form-control" />
+                <span asp-validation-for="MauSac" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Số chỗ</label>
+                <input asp-for="SoCho" class="form-control" />
+                <span asp-validation-for="SoCho" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Giá thuê/ngày (VNĐ)</label>
+                <input asp-for="GiaThueNgay" class="form-control" />
+                <span asp-validation-for="GiaThueNgay" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Trạng thái</label>
+                <select asp-for="TrangThai" class="form-select" asp-items="ViewBag.TrangThaiXe"></select>
+                <span asp-validation-for="TrangThai" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Hình ảnh (URL hoặc đường dẫn)</label>
+                <input asp-for="HinhAnh" class="form-control" />
+                <span asp-validation-for="HinhAnh" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer d-flex justify-content-end gap-2">
+        <a class="btn btn-outline-secondary" href="/Xe/Index">Hủy</a>
+        <button type="submit" class="btn btn-danger">Lưu</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

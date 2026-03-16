@@ -1,0 +1,66 @@
+﻿@model QLTX.Models.HopDongThue
+@{
+    ViewData["Title"] = "Thêm hợp đồng thuê";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">Thêm hợp đồng thuê mới</h4>
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="MaKhachHang" class="form-label">Khách hàng <span class="text-danger">*</span></label>
+                        <select asp-for="MaKhachHang" class="form-select" asp-items="ViewBag.KhachHangs">
+                            <option value="">-- Chọn khách hàng --</option>
+                        </select>
+                        <span asp-validation-for="MaKhachHang" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MaXe" class="form-label">Xe <span class="text-danger">*</span></label>
+                        <select asp-for="MaXe" class="form-select" asp-items="ViewBag.Xes">
+                            <option value="">-- Chọn xe --</option>
+                        </select>
+                        <span asp-validation-for="MaXe" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NgayThue" class="form-label">Ngày thuê <span class="text-danger">*</span></label>
+                            <input asp-for="NgayThue" type="date" class="form-control" />
+                            <span asp-validation-for="NgayThue" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NgayTra" class="form-label">Ngày trả <span class="text-danger">*</span></label>
+                            <input asp-for="NgayTra" type="date" class="form-control" />
+                            <span asp-validation-for="NgayTra" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+                        <select asp-for="TrangThai" class="form-select" asp-items="ViewBag.TrangThaiHopDong"></select>
+                        <span asp-validation-for="TrangThai" class="text-danger"></span>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-save me-2"></i>Lưu
+                        </button>
+                        <a class="btn btn-secondary" href="/HopDongThue/Index">
+                            <i class="fas fa-times me-2"></i>Hủy
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

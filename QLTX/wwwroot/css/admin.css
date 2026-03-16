@@ -1,0 +1,56 @@
+﻿/* ========================================
+   ADMIN SIDEBAR LAYOUT
+   ======================================== */
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    left: 0;
+    flex: 0 0 260px;
+    overflow-y: auto;
+}
+
+.main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Sidebar links */
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin: 0.25rem 0.75rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+/* Mobile: sidebar overlay */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease-in-out;
+        z-index: 1050;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}

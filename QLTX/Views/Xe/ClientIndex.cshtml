@@ -1,0 +1,188 @@
+﻿@model IEnumerable<QLTX.Models.Xe>
+
+@{
+    ViewData["Title"] = "Danh sách xe";
+}
+
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1">
+                            <i class="fas fa-car text-primary me-2"></i>Danh sách xe cho thuê
+                        </h4>
+                        <p class="text-muted mb-0">Tìm xe phù hợp cho chuyến đi của bạn</p>
+                    </div>
+                    <a class="btn btn-primary" href="/Home/TimXe">
+                        <i class="fas fa-search me-2"></i>Tìm xe trống
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="col-12 mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div><strong>@Model.Count()</strong> xe có sẵn</div>
+                <select class="form-select" style="width: auto;">
+                    <option>Giá thấp → cao</option>
+                    <option>Giá cao → thấp</option>
+                    <option>Mới nhất</option>
+                </select>
+            </div>
+        </div>
+
+        @foreach (var xe in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="card animate-on-scroll">
+                    <div class="car-card-img">
+                        @if (!string.IsNullOrWhiteSpace(xe.HinhAnh))
+                        {
+                            <img src="@xe.HinhAnh" alt="@xe.TenXe" style="width:100%;height:100%;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <i class="fas fa-car-side" style="font-size: 3.5rem; color: #999;"></i>
+                        }
+                        <div class="position-absolute top-0 end-0 m-3">
+                            @switch (xe.TrangThai)
+                            {
+                                case QLTX.Models.TrangThaiXe.SanSang:
+                                    <span class="badge bg-success">Sẵn sàng</span>
+                                    break;
+                                case QLTX.Models.TrangThaiXe.DangChoThue:
+                                    <span class="badge bg-warning">Đang cho thuê</span>
+                                    break;
+                                case QLTX.Models.TrangThaiXe.BaoTri:
+                                    <span class="badge bg-secondary">Bảo trì</span>
+                                    break;
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@xe.TenXe</h5>
+                        <p class="text-muted mb-2">
+                            <span class="badge bg-dark">@xe.BienSoXe</span>
+                        </p>
+                        <div class="row g-2 mb-3 small">
+                            <div class="col-6">
+                                <i class="fas fa-car text-primary me-1"></i>@xe.Hang
+                            </div>
+                            <div class="col-6">
+                                <i class="fas fa-palette text-primary me-1"></i>@xe.MauSac
+                            </div>
+                            <div class="col-6">
+                                <i class="fas fa-users text-primary me-1"></i>@xe.SoCho chỗ
+                            </div>
+                            <div class="col-6">
+                                <i class="fas fa-calendar text-primary me-1"></i>@xe.NamSanXuat
+                            </div>
+                        </div>
+                        <div class="price-display mb-3">
+                            <div class="label">Giá thuê/ngày</div>
+                            <div class="amount">@xe.GiaThueNgay.ToString("#,##0")đ</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-primary flex-fill" href="/Xe/Details/@xe.MaXe">
+                                <i class="fas fa-eye me-1"></i>Chi tiết
+                            </a>
+                            <a class="btn btn-outline-primary flex-fill" href="/Home/TimXe">
+                                <i class="fas fa-calendar-check me-1"></i>Đặt xe
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="empty-state">
+                <i class="fas fa-car-side"></i>
+                <h4>Chưa có xe nào</h4>
+                <p>Hiện tại chưa có xe nào trong hệ thống</p>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function qltxToast(message, type) {
+            const div = document.createElement('div');
+            div.className = `alert alert-${type} position-fixed top-0 start-50 translate-middle-x mt-3`;
+            div.style.zIndex = '9999';
+            div.innerHTML = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 2000);
+        }
+    </script>
+}
+
+<style>
+    /* =========================================================
+       AUTH MODAL (Login/Register) - modern style
+       Apply to modals in _ClientLayout.cshtml
+       ========================================================= */
+    .modal-content {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.20);
+        overflow: hidden;
+    }
+
+    .modal-header.bg-danger {
+        background: linear-gradient(135deg, var(--primary-red), var(--primary-red-dark)) !important;
+        border: none;
+        padding: 1.75rem;
+    }
+
+    .modal-title {
+        font-weight: 800;
+        letter-spacing: .2px;
+    }
+
+    .modal-body {
+        padding: 1.75rem;
+    }
+
+    .modal-footer {
+        border: none;
+        padding: 0 1.75rem 1.75rem;
+    }
+
+    .modal .form-label {
+        font-weight: 700;
+        font-size: .95rem;
+    }
+
+    .modal .form-control {
+        border-radius: 12px;
+        border: 2px solid var(--border-color);
+        padding: .875rem 1rem;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .modal .form-control:focus {
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 .2rem rgba(220, 53, 69, 0.15);
+    }
+
+    .modal .btn.btn-danger.w-100 {
+        border-radius: 12px;
+        padding: .95rem 1rem;
+        font-weight: 800;
+    }
+
+    /* validation summary in modal */
+    .modal .validation-summary-errors,
+    .modal [asp-validation-summary] {
+        border-radius: 12px;
+    }
+</style>

@@ -1,0 +1,63 @@
+﻿@model IEnumerable<QLTX.Models.LoaiXe>
+@{
+    ViewData["Title"] = "Quản lý loại xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="mb-1">Quản lý loại xe</h4>
+                        <div class="text-muted">Danh sách các loại xe trong hệ thống</div>
+                    </div>
+                    <a class="btn btn-danger" href="/LoaiXe/Create">
+                        <i class="fas fa-plus me-2"></i>Thêm loại xe
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã loại</th>
+                                <th>Tên loại</th>
+                                <th>Mô tả</th>
+                                <th style="width: 150px;" class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@item.MaLoaiXe</td>
+                                        <td><strong>@item.TenLoai</strong></td>
+                                        <td>@(item.MoTa ?? "—")</td>
+                                        <td class="text-center">
+                                            <a class="btn btn-sm btn-outline-primary" href="/LoaiXe/Edit/@item.MaLoaiXe" title="Sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a class="btn btn-sm btn-outline-danger" href="/LoaiXe/Delete/@item.MaLoaiXe" title="Xóa">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Chưa có loại xe nào</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

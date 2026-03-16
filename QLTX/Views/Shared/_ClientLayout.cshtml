@@ -1,0 +1,234 @@
+﻿@using QLTX.Models.ViewModels
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hệ thống Quản Lý Cho Thuê Xe" />
+    <title>@ViewData["Title"] - Cho Thuê Xe</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/client.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-car-side me-2"></i>
+                <strong>Cho Thuê Xe</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                           href="/Home/Index">
+                            <i class="fas fa-home me-1"></i>Trang chủ
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "TimXe" ? "active" : "")"
+                           href="/Home/TimXe">
+                            <i class="fas fa-search me-1"></i>Tìm xe
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Xe" && ViewContext.RouteData.Values["action"]?.ToString() == "ClientIndex" ? "active" : "")"
+                           href="/Xe/ClientIndex">
+                            <i class="fas fa-car me-1"></i>Danh sách xe
+                        </a>
+                    </li>
+                    
+                    @if (User?.Identity?.IsAuthenticated == true && User.IsInRole("Customer"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "LichSuThue" ? "active" : "")"
+                               href="/Home/LichSuThue">
+                                <i class="fas fa-history me-1"></i>Lịch sử
+                            </a>
+                        </li>
+                    }
+                    
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "LienHe" ? "active" : "")"
+                           href="/Home/LienHe">
+                            <i class="fas fa-envelope me-1"></i>Liên hệ
+                        </a>
+                    </li>
+
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Admin/Dashboard">
+                                    <i class="fas fa-user-shield me-1"></i>Admin
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Account/Logout">
+                                <i class="fas fa-sign-out-alt me-1"></i>Đăng xuất
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item ms-lg-2">
+                            <button class="btn btn-sm btn-outline-primary" type="button"
+                                    data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-user me-1"></i>Đăng nhập
+                            </button>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <button class="btn btn-sm btn-primary" type="button"
+                                    data-bs-toggle="modal" data-bs-target="#registerModal">
+                                <i class="fas fa-user-plus me-1"></i>Đăng ký
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row py-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3"><i class="fas fa-car-side me-2"></i>Cho Thuê Xe</h5>
+                    <p class="text-muted mb-3">Dịch vụ cho thuê xe uy tín, chất lượng hàng đầu Việt Nam</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h6 class="mb-3">Dịch vụ</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/Home/TimXe">Tìm xe</a></li>
+                        <li class="mb-2"><a href="/Xe/ClientIndex">Danh sách xe</a></li>
+                        <li class="mb-2"><a href="/Home/LienHe">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 mb-lg-0">
+                    <h6 class="mb-3">Liên hệ</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-phone me-2 text-primary"></i>1900 1234</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-primary"></i>support@qltx.vn</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-primary"></i>TP. Hồ Chí Minh</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="mb-3">Giờ làm việc</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-clock me-2 text-primary"></i>24/7 - Tất cả các ngày</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-0" />
+            <div class="py-3 text-center">
+                <p class="mb-0 footer-copyright">&copy; 2025 Hệ thống Cho thuê Xe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="fas fa-user me-2 text-primary"></i>Đăng nhập</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <div class="modal-body px-4">
+                        <div class="mb-3">
+                            <label class="form-label">Tên đăng nhập</label>
+                            <input type="text" name="UserName" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu</label>
+                            <input type="password" name="Password" class="form-control" required />
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" name="RememberMe" class="form-check-input" id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">Ghi nhớ đăng nhập</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 px-4">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2 text-primary"></i>Đăng ký</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form asp-controller="Account" asp-action="Register" method="post">
+                    <div class="modal-body px-4">
+                        <div class="mb-3">
+                            <label class="form-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                            <input type="text" name="UserName" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+                            <input type="password" name="Password" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                            <input type="password" name="ConfirmPassword" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 px-4">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-primary">Đăng ký</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/client.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

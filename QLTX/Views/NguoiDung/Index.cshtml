@@ -1,0 +1,56 @@
+﻿@model IEnumerable<QLTX.Models.NguoiDung>
+@{
+    ViewData["Title"] = "Quản Lý Khách Hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">Quản Lý Khách Hàng</h4>
+    <a class="btn btn-danger" href="/NguoiDung/Create"><i class="fas fa-plus me-2"></i>Thêm khách hàng</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Họ tên</th>
+                        <th>SDT</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.MaNguoiDung</td>
+                                <td>@item.TenDangNhap</td>
+                                <td>@item.HoTen</td>
+                                <td>@item.SDT</td>
+                                <td>@item.Email</td>
+                                <td>@item.VaiTro</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-secondary" href="/NguoiDung/Edit/@item.MaNguoiDung">Sửa</a>
+                                    <a class="btn btn-sm btn-outline-danger" href="/NguoiDung/Delete/@item.MaNguoiDung">Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

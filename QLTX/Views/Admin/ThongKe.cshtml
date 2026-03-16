@@ -1,0 +1,205 @@
+﻿@model QLTX.Models.ViewModels.AdminThongKeViewModel
+@{
+    ViewData["Title"] = "Thống kê";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row g-3">
+    <!-- Header -->
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-1">Thống kê tổng quan</h4>
+                <div class="text-muted">Dữ liệu tổng hợp từ hệ thống</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Các thẻ thống kê -->
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card shadow-sm border-start border-danger border-4">
+            <div class="card-body">
+                <div class="text-muted small">Tổng doanh thu (đã trả)</div>
+                <div class="h4 mb-0 text-danger">@Model.DoanhThu.ToString("#,##0") VNĐ</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card shadow-sm border-start border-primary border-4">
+            <div class="card-body">
+                <div class="text-muted small">Tổng hợp đồng</div>
+                <div class="h4 mb-0 text-primary">@Model.TongHopDong</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card shadow-sm border-start border-warning border-4">
+            <div class="card-body">
+                <div class="text-muted small">Xe đang cho thuê</div>
+                <div class="h4 mb-0 text-warning">@Model.XeDangChoThue</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card shadow-sm border-start border-info border-4">
+            <div class="card-body">
+                <div class="text-muted small">Số ngày thuê trung bình</div>
+                <div class="h4 mb-0 text-info">@Model.SoNgayThueTrungBinh ngày</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doanh thu theo tháng -->
+    <div class="col-12 col-xl-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-chart-line text-danger me-2"></i>Doanh thu 12 tháng gần nhất
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead>
+                            <tr>
+                                <th>Tháng/Năm</th>
+                                <th class="text-end">Số hợp đồng</th>
+                                <th class="text-end">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.DoanhThuTheoThang.Any())
+                            {
+                                @foreach (var item in Model.DoanhThuTheoThang)
+                                {
+                                    <tr>
+                                        <td><strong>@item.Thang/@item.Nam</strong></td>
+                                        <td class="text-end">@item.SoHopDong</td>
+                                        <td class="text-end text-danger fw-bold">
+                                            @item.DoanhThu.ToString("#,##0") VNĐ
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Chưa có dữ liệu</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 5 xe thuê nhiều nhất -->
+    <div class="col-12 col-xl-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-trophy text-warning me-2"></i>Top 5 xe được thuê nhiều nhất
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead>
+                            <tr>
+                                <th>Xe</th>
+                                <th class="text-center">Số lần thuê</th>
+                                <th class="text-end">Tổng doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Top5XeThueNhieu.Any())
+                            {
+                                var rank = 1;
+                                @foreach (var item in Model.Top5XeThueNhieu)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <span class="badge bg-warning text-dark me-2">#@rank</span>
+                                                <div>
+                                                    <strong>@item.TenXe</strong><br />
+                                                    <small class="text-muted">@item.BienSoXe - @item.Hang</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary">@item.SoLanThue</span>
+                                        </td>
+                                        <td class="text-end text-success fw-bold">
+                                            @item.TongDoanhThu.ToString("#,##0") VNĐ
+                                        </td>
+                                    </tr>
+                                    rank++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">Chưa có dữ liệu</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách xe đang cho thuê -->
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-car text-danger me-2"></i>Danh sách xe đang cho thuê
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã xe</th>
+                                <th>Biển số</th>
+                                <th>Tên xe</th>
+                                <th>Hãng</th>
+                                <th>Màu sắc</th>
+                                <th>Số chỗ</th>
+                                <th class="text-end">Giá thuê/ngày</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.DanhSachXeDangChoThue.Any())
+                            {
+                                @foreach (var xe in Model.DanhSachXeDangChoThue)
+                                {
+                                    <tr>
+                                        <td>@xe.MaXe</td>
+                                        <td><span class="badge bg-dark">@xe.BienSoXe</span></td>
+                                        <td><strong>@xe.TenXe</strong></td>
+                                        <td>@xe.Hang</td>
+                                        <td>@xe.MauSac</td>
+                                        <td>@xe.SoCho chỗ</td>
+                                        <td class="text-end text-danger fw-bold">
+                                            @xe.GiaThueNgay.ToString("#,##0") VNĐ
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">
+                                        <i class="fas fa-info-circle me-2"></i>Hiện không có xe nào đang cho thuê
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,92 @@
+﻿@model IEnumerable<QLTX.Models.Xe>
+
+@{
+    ViewData["Title"] = "Quản lý xe";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">Quản lý xe</h3>
+
+    <a class="btn btn-success" asp-controller="Xe" asp-action="Create">
+        <i class="fas fa-plus me-1"></i> Thêm xe
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 90px;">Mã</th>
+                        <th>Biển số</th>
+                        <th>Tên xe</th>
+                        <th>Hãng</th>
+                        <th class="text-end">Giá/ngày</th>
+                        <th class="text-center">Số chỗ</th>
+                        <th>Năm SX</th>
+                        <th>Trạng thái</th>
+                        <th style="width: 170px;" class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model == null || !Model.Any())
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center text-muted py-4">
+                                Chưa có dữ liệu xe.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var xe in Model)
+                        {
+                            <tr>
+                                <td>@xe.MaXe</td>
+                                <td>@xe.BienSoXe</td>
+                                <td class="fw-semibold">@xe.TenXe</td>
+                                <td>@xe.Hang</td>
+                                <td class="text-end">@xe.GiaThueNgay.ToString("n0")đ</td>
+                                <td class="text-center">@xe.SoCho</td>
+                                <td>@xe.NamSanXuat</td>
+                                <td>
+                                    @switch (xe.TrangThai)
+                                    {
+                                        case TrangThaiXe.SanSang:
+                                            <span class="badge bg-success">Sẵn sàng</span>
+                                            break;
+                                        case TrangThaiXe.DangChoThue:
+                                            <span class="badge bg-warning text-dark">Đang cho thuê</span>
+                                            break;
+                                        case TrangThaiXe.BaoTri:
+                                            <span class="badge bg-secondary">Bảo trì</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-light text-dark">@xe.TrangThai</span>
+                                            break;
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-primary"
+                                       asp-controller="Xe"
+                                       asp-action="Edit"
+                                       asp-route-id="@xe.MaXe">
+                                        Sửa
+                                    </a>
+                                    <a class="btn btn-sm btn-danger"
+                                       asp-controller="Xe"
+                                       asp-action="Delete"
+                                       asp-route-id="@xe.MaXe">
+                                        Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

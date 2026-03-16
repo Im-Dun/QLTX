@@ -1,0 +1,37 @@
+﻿@model QLTX.Models.NguoiDung
+@{
+    ViewData["Title"] = "Xóa khách hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <h4 class="text-danger mb-2">Xóa khách hàng</h4>
+        <p class="mb-4">Bạn có chắc chắn muốn xóa khách hàng này không?</p>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Tên đăng nhập</dt>
+            <dd class="col-sm-9">@Model.TenDangNhap</dd>
+
+            <dt class="col-sm-3">Họ tên</dt>
+            <dd class="col-sm-9">@Model.HoTen</dd>
+
+            <dt class="col-sm-3">SDT</dt>
+            <dd class="col-sm-9">@Model.SDT</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Vai trò</dt>
+            <dd class="col-sm-9">@Model.VaiTro</dd>
+        </dl>
+    </div>
+
+    <div class="card-footer d-flex justify-content-end gap-2">
+        <a class="btn btn-outline-secondary" href="/NguoiDung/Index">Hủy</a>
+        <form method="post">
+            <input type="hidden" asp-for="MaNguoiDung" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin QLTX</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Custom Admin CSS -->
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar bg-dark text-white" id="sidebar">
+            <div class="sidebar-header p-3 border-bottom border-secondary">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-shield me-2"></i>
+                    <strong>Admin - Cho Thuê Xe</strong>
+                </h4>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")"
+                           href="/Admin/Dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Xe" ? "active" : "")"
+                           href="/Xe/Index">
+                            <i class="fas fa-car"></i>
+                            <span>Quản Lý Xe</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "LoaiXe" ? "active" : "")"
+                           href="/LoaiXe/Index">
+                            <i class="fas fa-tags"></i>
+                            <span>Quản Lý Loại Xe</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "NguoiDung" ? "active" : "")"
+                           href="/NguoiDung/Index">
+                            <i class="fas fa-users"></i>
+                            <span>Quản Lý Khách Hàng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HopDongThue" ? "active" : "")"
+                           href="/HopDongThue/Index">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Hợp Đồng Thuê</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "ThongKe" ? "active" : "")"
+                           href="/Admin/ThongKe">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Thống Kê</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4 pt-4 border-top border-secondary">
+                        <a class="nav-link" href="/Home/Index">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Về Trang Chủ</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main content area -->
+        <div class="main-content">
+            <!-- Top navbar -->
+            <nav class="navbar navbar-light bg-white shadow-sm px-4">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-link d-md-none" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <nav aria-label="breadcrumb" class="mb-0">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="/Admin/Dashboard">Admin</a></li>
+                            @if (ViewData["Title"] != null && ViewData["Title"]?.ToString() != "Dashboard")
+                            {
+                                <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+                            }
+                        </ol>
+                    </nav>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-link text-decoration-none dropdown-toggle" type="button"
+                            id="userDropdown" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle fa-2x text-danger"></i>
+                        <span class="ms-2 text-dark">Admin</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> Hồ sơ</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i> Cài đặt</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" href="/Account/Logout">
+                                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Page content -->
+            <div class="container-fluid py-4">
+                <!-- Alert messages -->
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle"></i> @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <!-- Body -->
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
